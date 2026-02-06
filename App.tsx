@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { LABELS } from './constants';
 import type { FormState, Results, RoofSheetInfo } from './types';
 import NumberInput from './components/NumberInput';
@@ -8,6 +8,8 @@ import ResultsDisplay from './components/ResultsDisplay';
 import { BuildingIcon, CalculatorIcon } from './components/Icons';
 
 const App: React.FC = () => {
+  const [showDonation, setShowDonation] = useState(false);
+  const donationRef = useRef<HTMLDivElement>(null);
   const [form, setForm] = useState<FormState>({
     buildingLength: 50,
     buildingWidth: 20,
@@ -267,12 +269,72 @@ const App: React.FC = () => {
     setResults(calculateTakeoff(form));
   }, [form, calculateTakeoff]);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (donationRef.current && !donationRef.current.contains(event.target as Node)) {
+        setShowDonation(false);
+      }
+    };
+    if (showDonation) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showDonation]);
+
   const yesNoOptions = { yes: LABELS.yes, no: LABELS.no };
   const showComplexSkylightOptions = form.hasSkylight === 'yes' && form.roofType === 'doubleSlope';
 
   return (
     <div className="min-h-screen font-sans text-slate-800 p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto">
+        {/* Donation Banner - Top Right */}
+        <div className="flex justify-end mb-4">
+          <div className="relative" ref={donationRef}>
+            <button
+              onClick={() => setShowDonation(!showDonation)}
+              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 group"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span className="text-sm font-medium text-amber-800 italic">
+                Mọi đóng góp của bạn là nền tảng để dự án tiếp tục phát triển.
+              </span>
+              <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 text-amber-500 transition-transform duration-300 ${showDonation ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {showDonation && (
+              <div className="absolute right-0 top-full mt-3 z-50 animate-fadeIn">
+                <div className="bg-white rounded-xl shadow-2xl border border-amber-100 p-6 w-80">
+                  <div className="text-center space-y-3">
+                    <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-50">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                    </div>
+                    <h3 className="text-lg font-semibold text-slate-800">Ủng hộ dự án</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed">
+                      Quét mã QR bên dưới để đóng góp qua TPBank
+                    </p>
+                    <div className="pt-2 pb-1">
+                      <img
+                        src="/donation-qr.jpg"
+                        alt="QR Code Đóng góp - TPBank - TRAN NGUYEN LUAN"
+                        className="w-full rounded-lg border border-slate-100 shadow-sm"
+                      />
+                    </div>
+                    <p className="text-xs text-slate-400 italic pt-1">
+                      Xin chân thành cảm ơn sự ủng hộ của bạn!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
         <header className="text-center mb-8">
           <h1 className="text-4xl font-bold text-slate-900">{LABELS.title}</h1>
           <p className="text-lg text-slate-600 mt-2">{LABELS.subtitle}</p>
