@@ -10,6 +10,7 @@ export const LABELS = {
   doubleSlope: "Mái hai dốc",
   roofSheetType: "Loại tấm lợp",
   seamRoofing: "Tôn Seamlock (475mm)",
+  seamlock500: "Tôn Seamlock (500mm)",
   otherRoofing: "Tôn sóng CN (1000mm)",
   roofSlopeLength: "Chiều dài dốc mái (m)",
   mainSheetLongLength: "Chiều dài tấm dài (m)",
@@ -68,6 +69,7 @@ export const LABELS = {
   sets: "bộ",
   m: "m",
   footerText: "Phát triển bởi Kỹ sư xây dựng chuyên nghiệp. Công cụ chỉ mang tính chất tham khảo.",
+  donationBanner: "Mọi đóng góp của bạn là nền tảng để dự án tiếp tục phát triển.",
 
   // Section Titles
   skylightSectionTitle: "Thông Tin Cửa Trời",

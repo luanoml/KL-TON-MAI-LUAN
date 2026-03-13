@@ -1,6 +1,6 @@
 
 export type RoofType = 'singleSlope' | 'doubleSlope';
-export type RoofSheetType = 'seamRoofing' | 'other';
+export type RoofSheetType = 'seamRoofing' | 'seamlock500' | 'other';
 
 export interface FormState {
   buildingLength: number;

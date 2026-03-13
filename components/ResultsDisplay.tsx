@@ -9,7 +9,7 @@ interface ResultsDisplayProps {
 }
 
 const formatNumber = (num: number) => {
-  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(num);
+  return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2, useGrouping: false }).format(num);
 };
 
 const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results }) => {
